@@ -1,0 +1,150 @@
+# Base config. Values marked TBD are protocol decisions that are NOT yet approved;
+# code refuses to run steps that need them until an overlay or override supplies them.
+# See config/amendment1.yaml (approved Amendment 1 overlay) and config/smoke.yaml.
+seed: 0
+
+paths:
+  data_root: Datasets            # never committed
+  cache_root: Datasets/cache
+  manifests: manifests
+  ledger: runs/ledger.jsonl
+  checkpoints: runs/checkpoints  # never committed
+
+image:
+  resolution: TBD                # classifier/generator input size in px
+  resize_method: lanczos         # PIL resampling used for the cached copies: lanczos | bicubic | box
+  cache_format: png              # lossless
+
+starc9:
+  repo_id: Path2AI/STARC-9
+  revision: 06e80900204d099b2f0409772f94baf1687f754f   # pinned HF commit (file list checked 2026-11-16)
+  base_url: https://huggingface.co/datasets/{repo_id}/resolve/{revision}/{path}
+  classes: [ADI, BLD, FCT, LYM, MUC, MUS, NCS, NOR, TUM]   # index = position
+  class_aliases: {}              # e.g. {STR: FCT} if a source used another folder name
+  sources:
+    train:
+      kind: per_class_zips
+      path: Training_data_normalized/{cls}.zip
+      expected_total: 630000     # labelled images in the listing; a mismatch is fatal
+    tcga20k:
+      kind: single_zip
+      path: Validation_data/CURATED-TCGA-CRC-HE-VAL-20K-NORMALIZED.zip
+      expected_total: 20000
+    stanford_small:
+      kind: single_zip
+      path: Validation_data/STANFORD-CRC-HE-VAL-SMALL-NORMALIZED.zip
+      expected_total: 18000
+    stanford_large:
+      kind: single_zip
+      path: Validation_data/STANFORD-CRC-HE-VAL-LARGE-NORMALIZED.zip
+  # Which source plays which role. train is fixed by the dataset; val/test are undecided.
+  roles:
+    train: train
+    val: TBD
+    test: TBD
+  # Tiles per class to fetch for each role: an integer, or the string "all".
+  tiles_per_class:
+    train: TBD
+    val: TBD
+    test: TBD
+  download:
+    sample_seed: 0
+    keep_original: true
+    max_total_tiles: TBD         # hard cap per acquire call; must be set explicitly
+    timeout_s: 60
+    retries: 6                   # per request; 429/5xx back off and honour Retry-After
+    backoff_s: 2.0               # first wait; doubles each retry
+    max_backoff_s: 300.0
+    workers: 8                   # small thread pool (requests are latency-bound, ~1 s each)
+    coalesce_gap_bytes: 65536    # neighbouring planned tiles closer than this share one range request
+    max_span_bytes: 16777216     # upper size of one coalesced range request
+    token_env: HF_TOKEN          # optional: NAME of an environment variable holding a token (never the token itself)
+
+crc_histo:
+  root: Datasets/Biomedical_complete
+  classes: [epithelial, fibroblast, inflammatory, others]
+  filename_regex: '^img(?P<src>\d+)_(?P<nucleus>\d+)\.jpe?g$'
+  split:
+    by: source_image             # never by nucleus
+    ratios: {train: TBD, val: TBD, test: TBD}
+    seed: 0
+    min_class_share: 0.05        # decision 15 (approved 2026-11-18): hard failure if any class is missing or below 5% of a split
+    balance_trials: 1000         # seeded candidate groupings tried by the class-balanced split
+    drop_exact_duplicates: true  # conflicting-label duplicates dropped; same-label duplicates keep one
+  label_fractions: TBD           # e.g. [0.1, 0.2, 1.0]; nested, stratified, train split only
+  label_fraction_seed: 0
+
+model:
+  vit:
+    patch_size: 16
+    num_layers: 12
+    num_heads: 12
+    hidden_dim: 768
+    mlp_dim: 3072
+    dropout: 0.0
+    pretrained: false            # must stay false for proposed models (asserted in code)
+    external_reference: false
+  unet:
+    block_out_channels: [64, 128, 256, 256]
+    layers_per_block: 2
+    attention_levels: 1
+    pretrained: false
+    external_reference: false
+
+sweep:                           # filled by an overlay (e.g. config/baselines_s3.yaml)
+  arms: TBD
+  lrs: TBD
+  seeds: TBD
+
+train:
+  batch_size: 32
+  epochs: TBD                    # used by the tiny smoke loop only
+  total_steps: TBD               # equal-step budget: every arm gets exactly this many optimiser steps
+  warmup_steps: TBD              # linear warm-up, then cosine decay to zero at total_steps
+  eval_every: TBD                # validation evaluation + checkpoint every this many steps
+  lr: 1.0e-4
+  weight_decay: 0.05
+  label_smoothing: 0.0
+  grad_clip: 1.0                 # max gradient norm; 0 disables
+  amp_dtype: bfloat16
+  eval_batch_size: 512
+  eval_role: val                 # model selection role; the test role is refused here
+  deterministic: false           # cuDNN deterministic + use_deterministic_algorithms(warn_only) + CUBLAS_WORKSPACE_CONFIG
+  num_workers: 0                 # tiles are held in RAM; no worker processes
+  augmentation:
+    kind: none                   # none | classical
+    hflip: true                  # the entries below apply to kind=classical only
+    vflip: true
+    rot90: true
+    brightness: 0.2
+    contrast: 0.2
+    saturation: 0.2
+
+generator:                       # class-conditional pixel-space DDPM (S4); trained only on the classifier's train subset
+  null_class: true               # extra class embedding (index = n_classes) for classifier-free guidance
+  label_dropout: 0.1             # probability a training label is replaced by the null class
+  num_train_timesteps: 1000
+  beta_schedule: linear
+  beta_start: 1.0e-4
+  beta_end: 0.02
+  prediction_type: epsilon
+  batch_size: 16
+  lr: 1.0e-4
+  weight_decay: 0.0
+  warmup_steps: 500              # linear warm-up, then constant lr
+  epochs: TBD                    # set per run (pilot: 1); steps = ceil(epochs * N_train / batch_size)
+  grad_clip: 1.0
+  amp_dtype: bfloat16
+  ema_decay: 0.9999              # effective decay min(ema_decay, (1 + n) / (10 + n)) at update n
+  hflip: true                    # flips are the only augmentation
+  vflip: true
+  checkpoint_every: 1125         # optimiser steps between resumable checkpoints (1 epoch at 18,000 / 16)
+  log_every: 100
+  deterministic: true            # on by default for the generator (decision 18 / review F5)
+  sample:
+    sampler: ddim
+    steps: 25
+    eta: 0.0
+    guidance_scale: 1.0          # classifier-free guidance w: eps = eps_null + w * (eps_cls - eps_null); 1.0 = no guidance
+    batch_size: 64
+    seed: 0

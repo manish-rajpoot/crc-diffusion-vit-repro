@@ -1,0 +1,25 @@
+# S8 RQ1 classifier arms (decisions 36-38). Use after config/amendment1.yaml and config/baselines_s3.yaml:
+#   -c config/amendment1.yaml -c config/baselines_s3.yaml -c config/s8_arms.yaml
+# Recipe unchanged from S3 (decision 11). lambda is set per run by scripts/s8_train_arm.py (train.synthetic.lambda).
+train:
+  synthetic:
+    lambda: 0                    # 0 = real only; {0.5, 1, 3, 5}: N_synth = lambda x N_real (nested pool prefix)
+    n_real_per_class: 2000       # N_real per class (A5)
+    pool_manifest: runs/s7_pool/s7_pool_s5_ddpm_128px_e100_seed0_ddim25_w3_seed0/manifest.json
+    pool_manifest_sha256: 8b07de90a73b7ab70d0923913ef751db7014582e4877e21e85c1043d6b4c9703   # decision 35
+s8:
+  seeds: [0, 1, 2]
+  lambdas: [0.5, 1, 3, 5]
+  # Seed-major queue (decision 38): seed 0 first with lambda 1 first of all new runs. Arm names: classical, none, lam<x>.
+  order:
+    0: [lam1, lam3, lam0.5, lam5, none]          # classical seed 0 reused from S3 (best step = final step 22,500)
+    1: [classical, none, lam0.5, lam1, lam3, lam5]
+    2: [classical, none, lam0.5, lam1, lam3, lam5]
+  reuse:                         # S3 runs reused as S8 arms (same recipe; final-step checkpoint verified in Part 1)
+    classical_seed0: s3_vit_b16_128px_classical_lr0.0001_seed0
+  tripwires:
+    first_run_max_minutes: 90
+    first_run_min_val_macro_f1: 0.70
+    max_gpu_temp_c: 86           # "stays above": mean of the samples in a run, and the share of samples above it
+    max_hot_frac: 0.10
+    max_thermal_slowdown_frac: 0.10

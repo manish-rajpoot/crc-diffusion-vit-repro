@@ -1,0 +1,6 @@
+# Files below are hashed byte-for-byte (results/MANIFEST.sha256, data/DATA_MANIFEST.sha256, paper_numbers.json):
+# never convert line endings.
+results/** -text
+runs/ledger.jsonl -text
+docs/*.csv -text
+data/** -text

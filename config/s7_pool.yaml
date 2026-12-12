@@ -1,0 +1,16 @@
+# S7 pool sampling overlay (decisions 29-31). Applied ON TOP of the generator's config for sampling only
+# (scripts/s7_make_pool.py, scripts/s7_diag.py): the generator's own config hash, which locates its trained run
+# and checkpoint, is computed without this file. It may change only generator.sample.* and pool.*.
+generator:
+  sample:
+    sampler: ddim
+    steps: 25                    # decision 29 (decision 25 applied to the S6 sweep)
+    guidance_scale: 3.0          # decision 29
+    eta: 0.0
+    seed: 0                      # pool seed (decision 30)
+    batch_size: 16               # S7 Part 1 benchmark: fastest measured; batch 64 + concat spilled into shared memory
+    guided_mode: separate        # conditional pass, then null pass, each of batch_size images
+pool:
+  rounds: 10                     # decision 30: round r = per-class indices [1000 (r-1), 1000 r)
+  per_class_per_round: 1000      # 10 x 1,000 = 10,000 per class, 90,000 total
+  dir: runs/s7_pool              # never committed (runs/ is ignored)

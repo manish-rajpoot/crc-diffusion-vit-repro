@@ -1,0 +1,64 @@
+# Reproduction package: diffusion-generated training tiles for ViT classification of colorectal histopathology
+
+This repository lets a reviewer regenerate every table and figure in the paper from the study's records, on a CPU, with one command. It holds only what that needs. The full research code (data preparation, generator and classifier training) is a separate repository.
+
+## Run it
+
+Needs Python 3.12 and internet access for the package install. No GPU and no datasets.
+
+1. Obtain the data bundle `crc_diffusion_vit_repro_data_v1.zip` (397 MB). It contains data derived from the source datasets, so it is not public: editors and reviewers can request it from the corresponding author (see the paper's data availability statement). Check its SHA-256 against `data/bundle.json` and put it in `data/`.
+2. Run:
+
+```
+python reproduce.py
+```
+
+The script creates `.venv-repro`, installs the pinned packages in `requirements-repro.txt`, checks and unpacks the data bundle, regenerates everything into `repro_output/`, and compares each output with `results/MANIFEST.sha256`. It prints a PASS/FAIL table, writes `repro_output/report.txt`, and ends with `RESULT: REPRODUCED` (exit code 0) or `RESULT: NOT REPRODUCED`. It takes under a minute after the install. Every committed file in `results/` is also checked against `results/MANIFEST.sha256`. The committed `results/` folder is never modified.
+
+Options: `--data PATH` for a bundle stored elsewhere; `--no-venv` to use an environment you prepared yourself.
+
+## What is checked
+
+| Check | How |
+|---|---|
+| Data bundle | SHA-256 of the zip (`data/bundle.json`) and of each of its 83 files (`data/DATA_MANIFEST.sha256`); each of the 72 sealed-test prediction files also against the hash recorded in the ledger |
+| Experiment ledger | `runs/ledger.jsonl` is hash-chained; `verify_chain` must pass and end at the head in `results/LEDGER_HEAD.txt` |
+| Tables T1-T7 and `paper_numbers.json` | regenerated from the ledger and the prediction files (including the bootstrap confidence intervals) and compared **byte-for-byte** |
+| Figures F1-F8 (PNG and PDF) | regenerated and compared byte-for-byte. On another operating system or font setup the images can differ by a few anti-aliased pixels; these are reported as INFO with the pixel difference, not as failures, because every plotted number comes from `paper_numbers.json`, which is checked byte-for-byte |
+| Determinism | `tests/test_s12_numbers.py` regenerates the tables twice and requires identical bytes |
+
+Table T8 (parameter counts) needs PyTorch to recount; it is checked against its committed hash only.
+
+## What the data bundle contains
+
+All files are outputs of the study, not raw dataset images:
+
+- `runs/s11_test_predictions/*.npz` (72 files, 14 MB): class probabilities (float16) and true labels of the sealed test sets (TCGA-20K, CRCHistoPhenotypes) for each of the 72 frozen models.
+- `runs/s7_pool/.../manifest.json` and `round10/*.npy` (9 files, 422 MB): synthetic tiles from the diffusion generator, used only for Figure F1.
+- `runs/s6_sweep/.../grid.png`: the generator sample grid in Figure F1.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `reproduce.py` | the one-command runner |
+| `scripts/` | `make_paper_numbers.py`, `make_figures.py`, `s11_test_stats.py` (identical to the research repository) |
+| `src/crcdiff/` | the five modules these scripts import |
+| `config/` | study configuration (bootstrap settings are read from `config/s11.yaml`) |
+| `docs/` | the Gate B freeze list and the S11 sealed-test tables used as a cross-check |
+| `runs/ledger.jsonl` | the experiment ledger (1,896 rows) |
+| `results/` | the committed tables, figures (PNG) and `MANIFEST.sha256` |
+| `PROVENANCE.md` | source commit and SHA-256 of every copied file |
+
+## Scope
+
+This package reproduces the analysis from stored model outputs. Retraining the generator and the 72 classifiers needs the datasets and a GPU (about 48 hours on one laptop GPU for the frozen runs: generator 10.6 h, synthetic pool 8.7 h, RQ1 classifiers 23 h, RQ2 fine-tuning 5.4 h; Table T7) and is described in the full research repository. Generator training is not bitwise deterministic, so retrained models give close but not identical numbers.
+
+## Licence
+
+Code: MIT (`LICENSE`). The licence does not cover the STARC-9 or CRCHistoPhenotypes datasets, or data derived from them (the data bundle and Figure F1); these remain under their providers' terms and are shared for research and peer-review verification only. See the scope note in `LICENSE`.
+
+## Datasets (cite the originals)
+
+- STARC-9: Subramanian et al., "STARC-9: A Large-scale Dataset for Multi-Class Tissue Classification for CRC Histopathology", NeurIPS 2025 Datasets and Benchmarks Track (arXiv 2511.00383); Hugging Face `Path2AI/STARC-9`.
+- CRCHistoPhenotypes: Sirinukunwattana et al., "Locality Sensitive Deep Learning for Detection and Classification of Nuclei in Routine Colon Cancer Histology Images", IEEE Transactions on Medical Imaging 35(5), 2016, doi:10.1109/TMI.2016.2525803; University of Warwick TIA Centre.

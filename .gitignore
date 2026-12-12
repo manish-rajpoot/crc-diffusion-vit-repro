@@ -1,0 +1,11 @@
+.venv-repro/
+repro_output/
+__pycache__/
+*.pyc
+# extracted from the data bundle (not committed)
+runs/s11_test_predictions/
+runs/s7_pool/
+runs/s6_sweep/
+data/*.zip
+# figure PDFs are regenerated; their hashes are in results/MANIFEST.sha256
+*.pdf

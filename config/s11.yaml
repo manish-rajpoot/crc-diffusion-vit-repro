@@ -1,0 +1,33 @@
+# S11 (decisions 63-69). Compute-matched control overlay, used ONLY for the real64 runs, after the S8 overlays:
+#   -c config/amendment1.yaml -c config/baselines_s3.yaml -c config/s8_arms.yaml -c config/s11.yaml
+# train.synthetic.lambda stays 0 (s8_arms.yaml): no synthetic tile is read. Validation role only while training.
+train:
+  added_data:                    # decision 63: every step = 32 real (baseline stream, part A) + 32 further real (part B)
+    second_part: real
+    real_per_step: 32            # must equal train.batch_size (the baseline's real batch, lambda = 0 stream)
+    extra_real_per_step: 32
+    extra_real_stream_seed_offset: 1000   # part B indices / augmentation use seed + 1000 (as the synthetic stream of S10)
+s11:
+  real64:
+    seeds: [0, 1, 2]
+  queue:
+    tripwires:
+      first_real64_max_minutes: 120
+      real64_min_val_macro_f1: 0.70
+      max_gpu_temp_c: 86
+      max_hot_frac: 0.10
+      max_thermal_slowdown_frac: 0.10
+      max_peak_gpu_mem_gb: 7.0
+  gate_b:
+    freeze_file: docs/gateB_checkpoints.csv
+    predictions_dir: runs/s11_test_predictions   # float16 .npz per evaluation, outside Git (runs/ is ignored)
+  stats:
+    bootstrap_resamples: 2000
+    bootstrap_seed: 20261124
+  exploratory:
+    perturbation_seed: 11
+    bootstrap_resamples: 2000
+    bootstrap_seed: 20261125
+    attention_tiles_per_class: 100
+    attention_seed: 12
+    top_mass_frac: 0.10

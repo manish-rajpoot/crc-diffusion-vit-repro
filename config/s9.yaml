@@ -1,0 +1,49 @@
+# S9 (decisions 44-48). Use after the S8 overlays:
+#   -c config/amendment1.yaml -c config/baselines_s3.yaml -c config/s8_arms.yaml -c config/s9.yaml
+# Validation roles only: the TCGA-20K test role and the CRCHistoPhenotypes test split stay sealed (decision 46).
+s9:
+  controls:                      # decision 44: real-only + classical, real samples seen = each lambda arm
+    seeds: [0, 1, 2]
+    steps: [15000, 11250, 5625, 3750]   # x batch 32 = 480k / 360k / 180k / 120k real samples (lambda 0.5 / 1 / 3 / 5)
+    matching_lambda: {15000: 0.5, 11250: 1, 5625: 3, 3750: 5}
+    warmup_frac: 0.125           # as in the 22,500-step recipe (2,812); floor(steps x 0.125)
+    eval_every_max: 1125         # validation every 1,125 steps, or more often so that there are at least 5 evaluations
+    min_evals: 5
+  queue:
+    tripwires:
+      first_rq2_run_max_minutes: 20
+      scratch_full_seed0_min_val_macro_f1: 0.40
+      max_gpu_temp_c: 86
+      max_hot_frac: 0.10
+      max_thermal_slowdown_frac: 0.10
+      max_projected_hours: 14
+rq2:                             # decisions 45-47: CRCHistoPhenotypes 4-class nuclei fine-tuning
+  split_manifest: manifests/crc_histo_split_Biomedical_complete_4d3cad542794ae6b.csv
+  label_fraction_file: manifests/crc_histo_label_fractions_Biomedical_complete_4d3cad542794ae6b.json
+  fractions: [0.1, 0.2, 1.0]
+  input_resize: {from: 32, to: 128, method: bicubic}
+  epochs: 10                     # steps = max(min_steps, ceil(epochs x n_train / batch_size))
+  min_steps: 1000
+  warmup_frac: 0.1               # floor(steps x 0.1), then cosine to 0
+  n_evals: 5                     # monitoring only; the reported metric is the final step
+  lrs: [3.0e-5, 1.0e-4, 3.0e-4]
+  seeds: [0, 1, 2]
+  lr_selection_seed: 0           # best final-step validation macro-F1 at seed 0, then seeds 1-2 at that lr
+  arms: [scratch, starc9_real, starc9_real_synth_lam0.5]
+  init_checkpoints:              # pretraining run (final.pt, ledger-verified) per pretraining seed
+    starc9_real:
+      0: s3_vit_b16_128px_classical_lr0.0001_seed0   # S3 classical seed 0 (annotation-registered final.pt)
+      1: s8_vit_b16_128px_classical_seed1
+      2: s8_vit_b16_128px_classical_seed2
+    starc9_real_synth_lam0.5:
+      0: s8_vit_b16_128px_lam0.5_seed0
+      1: s8_vit_b16_128px_lam0.5_seed1
+      2: s8_vit_b16_128px_lam0.5_seed2
+  reference:                     # decision 47: external reference A only (src/crcdiff/reference_arms.py)
+    arm: imagenet_reference
+    timm_model: vit_base_patch16_224.augreg_in21k_ft_in1k
+    drop_rate: 0.1
+  run:                           # set per run by the S9 scripts (part of the config hash)
+    arm: TBD
+    fraction: TBD
+    lr: TBD

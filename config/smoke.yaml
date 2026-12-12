@@ -1,0 +1,28 @@
+# Tiny smoke-test values. These exist to exercise code paths only and are NOT protocol choices.
+image:
+  resolution: 64
+paths:
+  data_root: Datasets/smoke
+  cache_root: Datasets/smoke/cache
+  manifests: manifests/smoke
+  ledger: runs/smoke_ledger.jsonl
+  checkpoints: runs/smoke_checkpoints
+starc9:
+  roles:
+    val: stanford_small
+    test: tcga20k
+  tiles_per_class:
+    train: 2          # 18 tiles
+    val: 1            # 9 tiles
+    test: 1           # 9 tiles
+  download:
+    max_total_tiles: 50
+crc_histo:
+  root: Datasets/Biomedical_small
+  split:
+    ratios: {train: 0.5, val: 0.25, test: 0.25}
+    min_class_share: 0.0         # presence of every class in every split is still enforced
+  label_fractions: [0.5, 1.0]
+train:
+  batch_size: 16
+  epochs: 1

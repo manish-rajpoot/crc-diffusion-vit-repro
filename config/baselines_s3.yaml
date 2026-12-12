@@ -1,0 +1,15 @@
+# S3 baseline recipe (use after config/amendment1.yaml). These values are NOT fixed by the protocol
+# or Amendment 1; they were chosen in S3 and are listed as an open question in docs/handoff_S3.md.
+# Budget: 22,500 steps x batch 32 = 720,000 samples = 40 epochs of the 18,000 training tiles
+# (the figure used in Amendment 1's compute table). Every arm and learning rate gets the same steps.
+model:
+  vit:
+    dropout: 0.1                 # paper value according to docs/s2_code_review.md (default was 0.0)
+train:
+  total_steps: 22500
+  warmup_steps: 2812             # 5 epochs (paper value according to docs/s2_code_review.md)
+  eval_every: 1125               # every 2 epochs: validation metrics + checkpoint
+sweep:
+  arms: [none, classical]        # no augmentation; classical augmentation
+  lrs: [3.0e-5, 1.0e-4, 3.0e-4]  # around the protocol's 1e-4
+  seeds: [0]

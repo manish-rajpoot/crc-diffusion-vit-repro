@@ -1,0 +1,20 @@
+# Protocol Amendment 1 (A1-A6), APPROVED 2026-11-17 (docs/decisions.md, item 9).
+# Overlay on config/default.yaml: load with `-c config/amendment1.yaml`. Changing a value here is a
+# protocol change and needs approval.
+image:
+  resolution: 128                # A2: primary experiments at 128 px
+starc9:
+  roles:
+    val: stanford_small          # A1: validation / model selection
+    test: tcga20k                # A1: external test set, sealed (evaluated only with --final)
+  tiles_per_class:
+    train: 2000                  # A5: 9 classes x 2,000 = 18,000 (N_real)
+    val: all                     # 18,000
+    test: all                    # 20,000
+  download:
+    max_total_tiles: 56000       # 18,000 train + 18,000 val + 20,000 test
+crc_histo:
+  split:
+    ratios: {train: 0.6, val: 0.2, test: 0.2}   # A3: by source image, class-balanced
+    min_class_share: 0.05        # decision 15, approved 2026-11-18 (same value as config/default.yaml)
+  label_fractions: [0.1, 0.2, 1.0]

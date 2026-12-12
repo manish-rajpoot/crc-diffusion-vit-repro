@@ -1,0 +1,4 @@
+model,head_classes,parameters
+ViT-B/16 classifier (128 px input),9,85704201
+ViT-B/16 classifier (128 px input),4,85700356
+"Generator UNet2DModel (128 px, 10 class embeddings incl. null)",10,25307523
