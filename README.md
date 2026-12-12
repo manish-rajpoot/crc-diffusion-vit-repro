@@ -6,7 +6,7 @@ This repository lets a reviewer regenerate every table and figure in the paper f
 
 Needs Python 3.12 and internet access for the package install. No GPU and no datasets.
 
-1. Obtain the data bundle `crc_diffusion_vit_repro_data_v1.zip` (397 MB). It contains data derived from the source datasets, so it is not public: editors and reviewers can request it from the corresponding author (see the paper's data availability statement). Check its SHA-256 against `data/bundle.json` and put it in `data/`.
+1. Obtain the data bundle `crc_diffusion_vit_repro_data_v1.zip` (397 MB). It contains data derived from the source datasets, so it is not public: editors and reviewers can request it from the corresponding author (see the paper's data availability statement). It is a release asset of the private repository `manish-rajpoot/crc-diffusion-vit-repro-data` (release `v1`): if you were given access and are signed in to the GitHub CLI (`gh auth login`), `reproduce.py` downloads it for you. Otherwise download it yourself with `gh release download v1 -R manish-rajpoot/crc-diffusion-vit-repro-data -p "*.zip" -D data`, or put a copy you received in `data/`. Its SHA-256 is checked against `data/bundle.json`.
 2. Run:
 
 ```

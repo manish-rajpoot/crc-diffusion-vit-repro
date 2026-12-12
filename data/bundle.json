@@ -5,5 +5,9 @@
  "files": 83,
  "url": null,
  "doi": null,
- "note": "Not public: contains data derived from STARC-9 and CRCHistoPhenotypes; available to editors and reviewers on request. url/doi stay null."
+ "note": "Not public: contains data derived from STARC-9 and CRCHistoPhenotypes. Distributed as a release asset of the private repository in github_release, to editors and reviewers given access, or on request.",
+ "github_release": {
+  "repo": "manish-rajpoot/crc-diffusion-vit-repro-data",
+  "tag": "v1"
+ }
 }

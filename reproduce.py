@@ -94,12 +94,22 @@ def get_data(arg):
         say(f"[2/6] data: all {len(want)} files already in runs/ and match data/DATA_MANIFEST.sha256")
         return want
     zp = Path(arg) if arg else ROOT / "data" / BUNDLE["file"]
+    rel = BUNDLE.get("github_release") or {}
+    gh_cmd = (f"gh release download {rel.get('tag')} -R {rel.get('repo')} -p \"{BUNDLE['file']}\" -D data"
+              if rel else None)
+    if not zp.is_file() and not arg and rel and shutil.which("gh"):
+        say(f"[2/6] downloading {BUNDLE['file']} from the restricted GitHub release {rel['repo']}@{rel['tag']}")
+        r = subprocess.run(["gh", "release", "download", rel["tag"], "-R", rel["repo"], "-p", BUNDLE["file"],
+                            "-D", str(ROOT / "data"), "--clobber"], cwd=ROOT)
+        if r.returncode:
+            say("      download failed (not signed in to the GitHub CLI, or no access to the data repository)")
     if not zp.is_file():
         if not BUNDLE.get("url"):
             sys.exit(f"[2/6] data bundle not found: {zp}\n"
                      f"Obtain {BUNDLE['file']} (SHA-256 {BUNDLE['sha256']}); it is available to editors and "
-                     f"reviewers on request (see the paper's data availability statement). Put it in data/ and run "
-                     f"again, or pass --data PATH.")
+                     f"reviewers on request (see the paper's data availability statement)."
+                     + (f" With access to the data repository: {gh_cmd}" if gh_cmd else "")
+                     + "\nPut it in data/ and run again, or pass --data PATH.")
         say(f"[2/6] downloading {BUNDLE['url']}")
         urllib.request.urlretrieve(BUNDLE["url"], zp)
     say(f"[2/6] data: checking {zp.name}")
