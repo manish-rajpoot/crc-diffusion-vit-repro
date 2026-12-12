@@ -29,6 +29,14 @@ Options: `--data PATH` for a bundle stored elsewhere; `--no-venv` to use an envi
 
 Table T8 (parameter counts) needs PyTorch to recount; it is checked against its committed hash only.
 
+### Figures in the article
+
+The figures in the article show the same data as F1-F8, with panel titles removed and minor layout changes for the journal format (for example the "(primary contrast)" label in F4 and the legend position in F7); the plotted values are identical to those regenerated here. Article Figure 1 is the study-design diagram and is not generated from data. The other figures correspond as follows:
+
+| Here | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 |
+|---|---|---|---|---|---|---|---|---|
+| Article | Figure 2 | Figure 3 | Figure 4 | Figure 5 | Figure 6 | Figure 7 | Figure 9 | Figure 8 |
+
 ## What the data bundle contains
 
 All files are outputs of the study, not raw dataset images:
