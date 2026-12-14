@@ -1,4 +1,4 @@
-# Diffusion-generated training tiles for ViT classification of colorectal histopathology: code and reproduction package
+# Separating synthetic-data gains from extra compute: diffusion augmentation for colorectal histology classification (code and reproduction package)
 
 This repository holds the complete code of the study and two ways to check it:
 
