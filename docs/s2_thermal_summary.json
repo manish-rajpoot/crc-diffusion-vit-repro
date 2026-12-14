@@ -1,0 +1,106 @@
+{
+ "meta": {
+  "event": "start",
+  "time": "2026-11-16 23:29:22",
+  "power_plan": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "phases": "unet_train:128:16:12,vit_train:128:32:8,ddim_sample:128:64:5",
+  "ddim_steps": 25,
+  "data": "synthetic tensors (no data loading / CPU load)",
+  "idle": {
+   "temp_c": 57.0,
+   "power_w": 9.81,
+   "power_limit_w": 70.0,
+   "clock_gr_mhz": 0.0,
+   "clock_mem_mhz": 11001.0,
+   "util_pct": 0.0,
+   "mem_used_mib": 0.0,
+   "hw_thermal_slowdown": "Not Active",
+   "sw_thermal_slowdown": "Not Active",
+   "sw_power_cap": "Active",
+   "hw_slowdown": "Not Active",
+   "hw_power_brake": "Not Active"
+  }
+ },
+ "phases": [
+  {
+   "phase": "unet_train",
+   "res": 128,
+   "bs": 16,
+   "minutes": 12.0,
+   "ticks": 69,
+   "img_per_s_first": 46.8,
+   "img_per_s_last": 47.68,
+   "img_per_s_min": 40.4,
+   "img_per_s_mean": 47.33,
+   "drop_pct_first_to_last": -1.9,
+   "temp_c_max": 76.0,
+   "temp_c_last": 74.0,
+   "power_w_mean": 69.5,
+   "clock_gr_mhz_min": 472.0,
+   "clock_gr_mhz_max": 2625.0,
+   "throttle_flag_active_ticks": {
+    "hw_thermal_slowdown": 0,
+    "sw_thermal_slowdown": 0,
+    "sw_power_cap": 68,
+    "hw_slowdown": 0,
+    "hw_power_brake": 0
+   },
+   "peak_vram_gb": 5.18
+  },
+  {
+   "phase": "vit_train",
+   "res": 128,
+   "bs": 32,
+   "minutes": 8.0,
+   "ticks": 47,
+   "img_per_s_first": 368.54,
+   "img_per_s_last": 361.88,
+   "img_per_s_min": 359.97,
+   "img_per_s_mean": 365.51,
+   "drop_pct_first_to_last": 1.8,
+   "temp_c_max": 80.0,
+   "temp_c_last": 78.0,
+   "power_w_mean": 69.5,
+   "clock_gr_mhz_min": 2332.0,
+   "clock_gr_mhz_max": 2550.0,
+   "throttle_flag_active_ticks": {
+    "hw_thermal_slowdown": 0,
+    "sw_thermal_slowdown": 0,
+    "sw_power_cap": 46,
+    "hw_slowdown": 0,
+    "hw_power_brake": 0
+   },
+   "peak_vram_gb": 1.88
+  },
+  {
+   "phase": "ddim_sample",
+   "res": 128,
+   "bs": 64,
+   "minutes": 5.0,
+   "ticks": 24,
+   "img_per_s_first": 4.99,
+   "img_per_s_last": 4.99,
+   "img_per_s_min": 4.98,
+   "img_per_s_mean": 4.99,
+   "drop_pct_first_to_last": 0.1,
+   "temp_c_max": 80.0,
+   "temp_c_last": 79.0,
+   "power_w_mean": 69.3,
+   "clock_gr_mhz_min": 2385.0,
+   "clock_gr_mhz_max": 2445.0,
+   "throttle_flag_active_ticks": {
+    "hw_thermal_slowdown": 0,
+    "sw_thermal_slowdown": 0,
+    "sw_power_cap": 24,
+    "hw_slowdown": 0,
+    "hw_power_brake": 0
+   },
+   "peak_vram_gb": 2.93,
+   "ddim_steps": 25,
+   "unet_fwd_img_per_s_mean": 124.71
+  }
+ ],
+ "total_minutes": 25.4
+}

@@ -1,0 +1,18 @@
+# Pinned from the project environment (.venv, Python 3.12.16) on 2026-11-18 (S5, review F3 / decision 23).
+# Every third-party package imported by src/, scripts/ or tests/. Standard-library modules are not listed.
+# torch/torchvision are CUDA 12.8 builds (sm_120, RTX 5060 Laptop):
+#   --index-url https://download.pytorch.org/whl/cu128
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+diffusers==0.43.0
+# External evaluation tool only (FID Inception, decision 12); never used in training or proposed models.
+pytorch-fid==0.3.0
+# External ImageNet reference arm A only (decision 47; src/crcdiff/reference_arms.py); never used by proposed models.
+timm==1.0.31
+scipy==1.18.1
+numpy==2.5.4
+pillow==13.0.0
+PyYAML==6.0.3
+pytest==9.2.0
+# Figures only (S12, scripts/make_figures.py); never used in training.
+matplotlib==3.11.2

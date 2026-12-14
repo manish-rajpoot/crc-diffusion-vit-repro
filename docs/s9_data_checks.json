@@ -1,0 +1,204 @@
+{
+ "starc9_manifest": "starc9_train-val-test_128px_f47d9c33cde2baba.csv",
+ "starc9_manifest_sha256": "7332dbee5dafd1752c5d7612d54bd0f6b87e712a47874481a5f0cd01b48cca63",
+ "starc9_test": {
+  "source": [
+   "tcga20k"
+  ],
+  "n_manifest": 20000,
+  "n_cached_files_present": 20000,
+  "per_class": {
+   "ADI": 2300,
+   "BLD": 1500,
+   "FCT": 2400,
+   "LYM": 2500,
+   "MUC": 2500,
+   "MUS": 2100,
+   "NCS": 2100,
+   "NOR": 2200,
+   "TUM": 2400
+  },
+  "manifest_columns": [
+   "dataset",
+   "revision",
+   "role",
+   "source",
+   "class",
+   "label",
+   "zip_path",
+   "member",
+   "orig_bytes",
+   "orig_sha256",
+   "orig_w",
+   "orig_h",
+   "cache_path",
+   "cache_res",
+   "resize_method",
+   "cache_sha256",
+   "sample_seed"
+  ],
+  "member_name_patterns": {
+   "LYM_#.png": 2500,
+   "MUC_#.png": 2500,
+   "FCT_#.png": 2400,
+   "TUM_#.png": 2400,
+   "ADI_#.png": 2300,
+   "NOR_#.png": 2200,
+   "MUS_#.png": 2100,
+   "NCS_#.png": 2100,
+   "BLD_#.png": 1500
+  }
+ },
+ "starc9_val": {
+  "source": [
+   "stanford_small"
+  ],
+  "n_manifest": 18000,
+  "n_cached_files_present": 18000,
+  "per_class": {
+   "ADI": 2000,
+   "BLD": 2000,
+   "FCT": 2000,
+   "LYM": 2000,
+   "MUC": 2000,
+   "MUS": 2000,
+   "NCS": 2000,
+   "NOR": 2000,
+   "TUM": 2000
+  },
+  "manifest_columns": [
+   "dataset",
+   "revision",
+   "role",
+   "source",
+   "class",
+   "label",
+   "zip_path",
+   "member",
+   "orig_bytes",
+   "orig_sha256",
+   "orig_w",
+   "orig_h",
+   "cache_path",
+   "cache_res",
+   "resize_method",
+   "cache_sha256",
+   "sample_seed"
+  ],
+  "member_name_patterns": {
+   "ADI_#.png": 2000,
+   "BLD_#.png": 2000,
+   "FCT_#.png": 2000,
+   "LYM_#.png": 2000,
+   "MUC_#.png": 2000,
+   "MUS_#.png": 2000,
+   "NCS_#.png": 2000,
+   "NOR_#.png": 2000,
+   "TUM_#.png": 2000
+  }
+ },
+ "remote_listing": {
+  "tcga20k": {
+   "files": 20000,
+   "extensions": {
+    "png": 20000
+   },
+   "examples": [
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0001.png",
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0002.png",
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0003.png"
+   ]
+  },
+  "stanford_small": {
+   "files": 18000,
+   "extensions": {
+    "png": 18000
+   },
+   "examples": [
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0001.png",
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0002.png",
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0003.png"
+   ]
+  }
+ },
+ "crc": {
+  "manifest": "crc_histo_split_Biomedical_complete_4d3cad542794ae6b.csv",
+  "manifest_sha256": "9301fdb8bff8f71e10a416b6a82abe85fb0b934777989bcbcb3bd479c9cfe49b",
+  "columns": [
+   "path",
+   "shipped_split",
+   "class",
+   "label",
+   "src_image",
+   "nucleus",
+   "sha256",
+   "split"
+  ],
+  "split": {
+   "train": {
+    "n": 13410,
+    "source_images": 60,
+    "per_class": {
+     "epithelial": 4520,
+     "fibroblast": 3561,
+     "inflammatory": 4080,
+     "others": 1249
+    }
+   },
+   "val": {
+    "n": 4251,
+    "source_images": 20,
+    "per_class": {
+     "epithelial": 1388,
+     "fibroblast": 1055,
+     "inflammatory": 1424,
+     "others": 384
+    }
+   },
+   "test": {
+    "n": 4778,
+    "source_images": 20,
+    "per_class": {
+     "epithelial": 1813,
+     "fibroblast": 1096,
+     "inflammatory": 1466,
+     "others": 403
+    }
+   }
+  },
+  "test_role_exists": true,
+  "source_images_disjoint": true,
+  "label_fractions": {
+   "file": "crc_histo_label_fractions_Biomedical_complete_4d3cad542794ae6b.json",
+   "split_manifest_sha256_matches": true,
+   "seed": 0,
+   "sizes": {
+    "0.1": 1341,
+    "0.2": 2682,
+    "1.0": 13410
+   },
+   "per_class": {
+    "0.1": {
+     "epithelial": 452,
+     "fibroblast": 356,
+     "inflammatory": 408,
+     "others": 125
+    },
+    "0.2": {
+     "epithelial": 904,
+     "fibroblast": 712,
+     "inflammatory": 816,
+     "others": 250
+    },
+    "1.0": {
+     "epithelial": 4520,
+     "fibroblast": 3561,
+     "inflammatory": 4080,
+     "others": 1249
+    }
+   },
+   "train_only": true,
+   "nested": true
+  }
+ }
+}

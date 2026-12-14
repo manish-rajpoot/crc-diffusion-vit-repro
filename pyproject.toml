@@ -1,0 +1,14 @@
+[project]
+name = "crcdiff"
+version = "0.0.1"
+description = "Diffusion-augmented ViT study for CRC histopathology (research code)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--strict-markers"     # an unregistered marker is an error
+markers = [
+    "gpu: needs the local CUDA GPU (tiny, seconds)",
+    "localdata: reads the local CRCHistoPhenotypes copies (file names and hashes only)",
+]

@@ -1,0 +1,76 @@
+{
+ "sources": {
+  "tcga20k": {
+   "files": 20000,
+   "folders": {
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI": 2300,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/BLD": 1500,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/FCT": 2400,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/LYM": 2500,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/MUC": 2500,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/MUS": 2100,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/NCS": 2100,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/NOR": 2200,
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/TUM": 2400
+   },
+   "extensions": {
+    "png": 20000
+   },
+   "mean_bytes": 110166,
+   "examples": [
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0001.png",
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0002.png",
+    "STANFORD-TCGA-CRC-HE-20K-NORMALIZED/ADI/ADI_0003.png"
+   ],
+   "per_class_after_mapping": {
+    "ADI": 2300,
+    "BLD": 1500,
+    "FCT": 2400,
+    "LYM": 2500,
+    "MUC": 2500,
+    "MUS": 2100,
+    "NCS": 2100,
+    "NOR": 2200,
+    "TUM": 2400
+   },
+   "skipped": {}
+  },
+  "stanford_small": {
+   "files": 18000,
+   "folders": {
+    "STANFORD-CRC-HE-VAL-SMALL/ADI": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/BLD": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/FCT": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/LYM": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/MUC": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/MUS": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/NCS": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/NOR": 2000,
+    "STANFORD-CRC-HE-VAL-SMALL/TUM": 2000
+   },
+   "extensions": {
+    "png": 18000
+   },
+   "mean_bytes": 119566,
+   "examples": [
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0001.png",
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0002.png",
+    "STANFORD-CRC-HE-VAL-SMALL/ADI/ADI_0003.png"
+   ],
+   "per_class_after_mapping": {
+    "ADI": 2000,
+    "BLD": 2000,
+    "FCT": 2000,
+    "LYM": 2000,
+    "MUC": 2000,
+    "MUS": 2000,
+    "NCS": 2000,
+    "NOR": 2000,
+    "TUM": 2000
+   },
+   "skipped": {}
+  }
+ },
+ "repo_id": "Path2AI/STARC-9",
+ "revision": "06e80900204d099b2f0409772f94baf1687f754f"
+}

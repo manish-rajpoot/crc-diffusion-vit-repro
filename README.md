@@ -1,6 +1,9 @@
-# Reproduction package: diffusion-generated training tiles for ViT classification of colorectal histopathology
+# Diffusion-generated training tiles for ViT classification of colorectal histopathology: code and reproduction package
 
-This repository lets a reviewer regenerate every table and figure in the paper from the study's records, on a CPU, with one command. It holds only what that needs. The full research code (data preparation, generator and classifier training) is a separate repository.
+This repository holds the complete code of the study and two ways to check it:
+
+- **Reproduce the reported numbers** (CPU, under a minute after the install): `python reproduce.py` regenerates every table and figure in the paper from the study's stored model outputs and compares them byte-for-byte (below).
+- **Rerun the experiments** (GPU, about 48 hours): data preparation, the class-conditional diffusion generator, the synthetic pool, the 72 classifier runs and their evaluation, step by step in [`docs/RERUN.md`](docs/RERUN.md).
 
 ## Run it
 
@@ -49,18 +52,22 @@ All files are outputs of the study, not raw dataset images:
 
 | Path | Contents |
 |---|---|
-| `reproduce.py` | the one-command runner |
-| `scripts/` | `make_paper_numbers.py`, `make_figures.py`, `s11_test_stats.py` (identical to the research repository) |
-| `src/crcdiff/` | the five modules these scripts import |
-| `config/` | study configuration (bootstrap settings are read from `config/s11.yaml`) |
-| `docs/` | the Gate B freeze list and the S11 sealed-test tables used as a cross-check |
-| `runs/ledger.jsonl` | the experiment ledger (1,896 rows) |
+| `reproduce.py` | the one-command runner for the reported numbers |
+| `src/crcdiff/` | the library: data loading with a test-set seal, models (random-initialisation guard), training, diffusion generator, sampling, synthetic pool, hash-chained ledger, checkpoints, metrics |
+| `scripts/` | one script per pipeline stage (`s2_` data, `s4_`-`s7_` generator and pool, `s3_`/`s8_`-`s11_` classifiers and evaluation), plus `make_paper_numbers.py` and `make_figures.py` |
+| `config/` | YAML configuration: `default.yaml`, `amendment1.yaml` (the study protocol), per-stage overlays, `smoke.yaml` |
+| `manifests/` | hashed file lists of every data split (file names, sizes and SHA-256; no images) |
+| `tests/` | pytest suite (GPU and dataset tests skip when those are absent) |
+| `docs/` | `RERUN.md`, the Gate B freeze list and the sealed-test tables used as a cross-check |
+| `runs/ledger.jsonl` | the experiment ledger (1,896 rows, hash-chained) |
 | `results/` | the committed tables, figures (PNG) and `MANIFEST.sha256` |
-| `PROVENANCE.md` | source commit and SHA-256 of every copied file |
+| `requirements-lock.txt`, `requirements.txt`, `pyproject.toml` | the exact training environment |
+| `requirements-repro.txt` | the smaller CPU environment used by `reproduce.py` |
+| `PROVENANCE.md` | source commit and SHA-256 of the files used by `reproduce.py` |
 
 ## Scope
 
-This package reproduces the analysis from stored model outputs. Retraining the generator and the 72 classifiers needs the datasets and a GPU (about 48 hours on one laptop GPU for the frozen runs: generator 10.6 h, synthetic pool 8.7 h, RQ1 classifiers 23 h, RQ2 fine-tuning 5.4 h; Table T7) and is described in the full research repository. Generator training is not bitwise deterministic, so retrained models give close but not identical numbers.
+`reproduce.py` checks the analysis from stored model outputs. Retraining the generator and the 72 classifiers needs the datasets and a GPU (about 48 hours on one laptop GPU for the frozen runs: generator 10.6 h, synthetic pool 8.7 h, RQ1 classifiers 23 h, RQ2 fine-tuning 5.4 h; Table T7); `docs/RERUN.md` gives every command. Generator training is not bitwise deterministic, so retrained models give close but not identical numbers.
 
 ## Licence
 

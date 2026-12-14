@@ -9,3 +9,18 @@ runs/s6_sweep/
 data/*.zip
 # figure PDFs are regenerated; their hashes are in results/MANIFEST.sha256
 *.pdf
+# datasets, weights, environments and run outputs are never committed (the ledger is)
+Datasets/
+.venv/
+logs/
+manifests/smoke/
+runs/*
+!runs/ledger.jsonl
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+.pytest_cache/
+*.egg-info/
+.env
+.env.*
